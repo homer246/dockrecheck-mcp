@@ -1,0 +1,10 @@
+﻿fee,rate,unit,start,end,clause,free
+Pallet storage,36,pallet,2026-01-01,2026-12-31,§ 4.1,0
+Pick & pack,2.40,order,2026-01-01,2026-12-31,§ 2.1,0
+Receiving,24,hour,2026-01-01,2026-12-31,§ 3.2,4
+Cartons,0.40,item,,,§ 2.2,0
+Shipping,4.50,order,,,§ 6.1,0
+Labeling,0.10,item,,,§ 2.3,0
+Kitting,1.75,item,,,§ 2.4,0
+Platform,57,flat,,,§ 1.1,0
+Gift wrap,4,item,,,§ 2.5,0

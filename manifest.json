@@ -1,0 +1,20 @@
+{
+  "manifest_version": "0.3",
+  "name": "dockrecheck",
+  "display_name": "DockRecheck",
+  "version": "1.1.0",
+  "description": "Check 3PL fees, compare a rate card, review missing credits and draft a dispute using the data you supply. No access to browser history or saved cloud reports.",
+  "author": {
+    "name": "DockRecheck"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ]
+    }
+  }
+}

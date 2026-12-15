@@ -1,0 +1,83 @@
+# DockRecheck MCP server for 3PL invoice audits
+
+Compare a fulfillment invoice with a rate card in a local Model Context Protocol (MCP) client. Check pick and pack charges, reconcile promised credits and draft a message for the warehouse. The server uses Node.js over stdio with no external dependencies.
+
+[Try the tools in a browser](https://dockrecheck.com/mcp-tools) · [Check the sample math](https://dockrecheck.com/sample-report)
+
+## Run the sample
+
+With Node.js 22 or newer, run this command from the repository root. No package installation is necessary.
+
+~~~sh
+node smoke-test.mjs
+~~~
+
+The test checks the built-in sample against the four fictional CSV files in [examples](./examples). On December 14, 2026, invoice DT-1068 totals $12,480. The test checks each difference in USD.
+
+| Charge | Billed | Expected | Difference to review |
+| --- | ---: | ---: | ---: |
+| Storage, 40 pallets | $1,800 | 40 × $36 = $1,440 | $360 |
+| Pick and pack, 1,200 orders | $3,120 | 1,200 × $2.40 = $2,880 | $240 |
+| Receiving, 24 hours with 4 included | $576 | 20 × $24 = $480 | $96 |
+| **Total difference** | | | **$696** |
+
+The $60 special handling charge needs a contract reference. It stays outside the $696. Earlier credits have $280 outstanding, including $200 overdue. Keep these credits separate from the new differences. This example assumes no recovery.
+
+## Connect your client
+
+**Desktop extension.** If your client accepts MCP bundles, download [DockRecheck.mcpb](https://dockrecheck.com/downloads/DockRecheck.mcpb), review the contents and open it with that client. This repository contains the same three extension files as version 1.1.0. The SHA-256 digest of that release is
+
+~~~text
+108fe12c574fd42e28ab62ccd0334b3ba4f51836030d1c94b2313cfd855c4441
+~~~
+
+**Manual setup.** Copy this repository to your machine. In a client that accepts an mcpServers configuration, add the entry below. Replace the example path with the absolute path to server/index.js. If your client cannot find Node, set the command to the absolute path to your Node executable. Restart the client if needed.
+
+~~~json
+{
+  "mcpServers": {
+    "dockrecheck": {
+      "command": "node",
+      "args": ["/absolute/path/to/dockrecheck-mcp/server/index.js"]
+    }
+  }
+}
+~~~
+
+Try asking your assistant
+
+> Run audit_sample. Show the three differences and their calculations. Separate outstanding credits from overdue credits, and flag any charge with no matching rate.
+
+## Check one charge
+
+Use these arguments for **audit_invoice**. The warehouse billed $1,800 for 40 pallets at an agreed rate of $36 each. The expected fee is $1,440, leaving $360 to verify.
+
+~~~json
+{
+  "currency": "USD",
+  "invoice": [{"fee":"Pallet storage","qty":40,"amount":1800}],
+  "rates": [{"fee":"Pallet storage","rate":36}]
+}
+~~~
+
+## Tools and limits
+
+| Tool | Local behavior |
+| --- | --- |
+| audit_sample | Runs the fictional audit without requesting your data. |
+| get_templates | Lists accepted headers and required fields. |
+| audit_invoice | Compares line amounts, rates, allowances and order quantities. |
+| check_pick_pack | Groups orders by size and applies included picks to each order. |
+| check_credits | Reports unposted balances and past-due credits as of the supplied date. |
+| draft_dispute | Drafts text from supplied invoice data. You review and send it yourself. |
+
+The protocol also lists **list_audits** and **read_audit**. The local process has no saved reports. Listing returns an empty set, and reading a saved ID returns an error.
+
+- Pass each table as CSV text with headers or an array of row objects. The server cannot open a local path or fetch a URL. The smoke test reads the example files and passes their contents.
+- Keep each JSON-RPC request on one UTF-8 line of at most 256 KiB. Each invoice, rates, orders or credits table accepts up to 1,000 rows. Use one currency per check, dates in YYYY-MM-DD format and amounts in major currency units.
+- Provide the agreement's billing units, quantities and applicable rates. Review duplicates, reversals and missing rates against supporting records. Check the agreed dispute window before sending any claim.
+- The stdio server makes no network calls and writes no reports. Your AI client may send content to its provider. Remove customer names, addresses and other unnecessary identifiers before sharing rows.
+
+## License
+
+[MIT](./LICENSE)
