@@ -1,8 +1,28 @@
 # DockRecheck MCP server for 3PL invoice audits
 
-Compare a fulfillment invoice with a rate card in a local Model Context Protocol (MCP) client. Check pick and pack charges, reconcile promised credits and draft a message for the warehouse. The server uses Node.js over stdio with no external dependencies.
+Check a warehouse charge against your rate card, spot repeated fees and reconcile credits. Use the free browser tools below or run the local MCP server with Node.js 22 or newer.
 
-[Try the tools in a browser](https://dockrecheck.com/mcp-tools) · [Check the sample math](https://dockrecheck.com/sample-report)
+## Check a line from your own invoice
+
+Start with one fee you can verify. Remove names, addresses and tracking numbers. The browser tools run locally without a sign-up. No need to post your invoice here or send it to anyone.
+
+| What you have | Where to start |
+| --- | --- |
+| An invoice, no rate card | [Check the math and flag repeated lines](https://dockrecheck.com/warehouse-invoice-error-checker?utm_source=github) |
+| A contract price and an order count | [Compare a billed fee with the agreed rate](https://dockrecheck.com/guides/3pl-invoice-audit?utm_source=github) |
+| A ShipBob invoice with extra picks | [Count the picks above your allowance per order](https://dockrecheck.com/guides/shipbob-invoice-audit?utm_source=github) |
+| A credit promised on an earlier bill | [Subtract posted credits and draft a follow-up](https://dockrecheck.com/guides/missing-3pl-credits?utm_source=github) |
+
+For the invoice-only check, paste the header and a row like this. Replace the numbers with yours. Use the unit price printed on the bill.
+
+~~~csv
+fee,qty,rate,amount
+Receiving,8,35,315
+~~~
+
+In this fictional example, 8 hours × $35 = $280. The $315 charge leaves $35 to explain. Ask whether the line includes a minimum or an adjustment before disputing it. The same check cannot tell you if $35 is your contracted rate.
+
+[Check a complete invoice with a rate card](https://dockrecheck.com/?utm_source=github#new) · [Try the MCP tools](https://dockrecheck.com/mcp-tools?utm_source=github) · [Inspect a sample report](https://dockrecheck.com/sample-report?utm_source=github)
 
 ## Run the sample
 
