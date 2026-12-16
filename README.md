@@ -8,10 +8,13 @@ Start with one fee you can verify. Remove names, addresses and tracking numbers.
 
 | What you have | Where to start |
 | --- | --- |
-| An invoice, no rate card | [Check the math and flag repeated lines](https://dockrecheck.com/warehouse-invoice-error-checker?utm_source=github) |
-| A contract price and an order count | [Compare a billed fee with the agreed rate](https://dockrecheck.com/guides/3pl-invoice-audit?utm_source=github) |
-| A ShipBob invoice with extra picks | [Count the picks above your allowance per order](https://dockrecheck.com/guides/shipbob-invoice-audit?utm_source=github) |
-| A credit promised on an earlier bill | [Subtract posted credits and draft a follow-up](https://dockrecheck.com/guides/missing-3pl-credits?utm_source=github) |
+| An invoice, no rate card | [Check the math and flag repeated lines](https://dockrecheck.com/warehouse-invoice-error-checker) |
+| A contract price and an order count | [Compare a billed fee with the agreed rate](https://dockrecheck.com/guides/3pl-invoice-audit) |
+| A bill for both bins and pallets | [Check the pallet count and download a 30-day CSV](https://dockrecheck.com/guides/3pl-bin-and-pallet-storage-fees) |
+| A ShipBob invoice with extra picks | [Count the picks above your allowance per order](https://dockrecheck.com/guides/shipbob-invoice-audit) |
+| A credit promised on an earlier bill | [Subtract posted credits and draft a follow-up](https://dockrecheck.com/guides/missing-3pl-credits) |
+
+**More pallets on the bill than in the dashboard?** Ask for the location IDs at each billing cutoff and the rule used to count them. Keep bin fees separate. If you pay per occupied position per day, count each position once per day, even when several SKUs share it. For a monthly peak, use the highest count for the agreed period and grouping. A single inventory snapshot cannot establish an overcharge.
 
 For the invoice-only check, paste the header and a row like this. Replace the numbers with yours. Use the unit price printed on the bill.
 
@@ -22,7 +25,7 @@ Receiving,8,35,315
 
 In this fictional example, 8 hours × $35 = $280. The $315 charge leaves $35 to explain. Ask whether the line includes a minimum or an adjustment before disputing it. The same check cannot tell you if $35 is your contracted rate.
 
-[Check a complete invoice with a rate card](https://dockrecheck.com/?utm_source=github#new) · [Try the MCP tools](https://dockrecheck.com/mcp-tools?utm_source=github) · [Inspect a sample report](https://dockrecheck.com/sample-report?utm_source=github)
+[Check a complete invoice with a rate card](https://dockrecheck.com/#new) · [Try the MCP tools](https://dockrecheck.com/mcp-tools) · [Inspect a sample report](https://dockrecheck.com/sample-report)
 
 ## Run the sample
 
