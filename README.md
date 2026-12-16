@@ -10,6 +10,7 @@ Start with one fee you can verify. Remove names, addresses and tracking numbers.
 | --- | --- |
 | An invoice, no rate card | [Check the math and flag repeated lines](https://dockrecheck.com/warehouse-invoice-error-checker) |
 | A contract price and an order count | [Compare a billed fee with the agreed rate](https://dockrecheck.com/guides/3pl-invoice-audit) |
+| A bill that doubled | [Compare two periods by fee](https://dockrecheck.com/guides/why-did-my-3pl-bill-double) or [see six ways to check the same $2,400 charge](./examples/why-did-my-3pl-bill-double.md) |
 | A bill for both bins and pallets | [Check the pallet count and download a 30-day CSV](https://dockrecheck.com/guides/3pl-bin-and-pallet-storage-fees) |
 | A ShipBob invoice with extra picks | [Count the picks above your allowance per order](https://dockrecheck.com/guides/shipbob-invoice-audit) |
 | A credit promised on an earlier bill | [Subtract posted credits and draft a follow-up](https://dockrecheck.com/guides/missing-3pl-credits) |
