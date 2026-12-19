@@ -1,5 +1,7 @@
 # DockRecheck MCP server for 3PL invoice audits
 
+[![DockRecheck MCP server](https://glama.ai/mcp/servers/homer246/dockrecheck-mcp/badges/score.svg)](https://glama.ai/mcp/servers/homer246/dockrecheck-mcp)
+
 Check a warehouse charge against your rate card, spot repeated fees and reconcile credits. Use the free browser tools below or run the local MCP server with Node.js 22 or newer.
 
 ## Check a line from your own invoice
@@ -101,6 +103,13 @@ The protocol also lists **list_audits** and **read_audit**. The local process ha
 - Keep each JSON-RPC request on one UTF-8 line of at most 256 KiB. Each invoice, rates, orders or credits table accepts up to 1,000 rows. Use one currency per check, dates in YYYY-MM-DD format and amounts in major currency units.
 - Provide the agreement's billing units, quantities and applicable rates. Review duplicates, reversals and missing rates against supporting records. Check the agreed dispute window before sending any claim.
 - The stdio server makes no network calls and writes no reports. Your AI client may send content to its provider. Remove customer names, addresses and other unnecessary identifiers before sharing rows.
+
+## Inspect on Glama
+
+DockRecheck is listed on [Glama MCP Directory](https://glama.ai/mcp/servers/homer246/dockrecheck-mcp), where you can:
+
+- browse all 8 3PL audit tools and verify its container build & quality score
+- test the server online before local setup using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## License
 

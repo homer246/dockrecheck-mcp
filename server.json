@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.homer246/dockrecheck-mcp",
+  "description": "Local 3PL warehouse invoice audit MCP server: compare rate cards, pick fees, credits & disputes.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/homer246/dockrecheck-mcp",
+    "source": "github"
+  },
+  "version": "1.1.0",
+  "websiteUrl": "https://dockrecheck.com/mcp-tools"
+}

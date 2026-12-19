@@ -1,1 +1,34 @@
-{"type":"module","private":true}
+{
+  "name": "dockrecheck-mcp",
+  "version": "1.1.0",
+  "description": "Local MCP server for 3PL warehouse invoice audits. Compare bills with rate cards, check pick and pack fees, track missing credits, and draft disputes with zero external dependencies.",
+  "type": "module",
+  "main": "server/index.js",
+  "bin": {
+    "dockrecheck-mcp": "server/index.js"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node smoke-test.mjs"
+  },
+  "homepage": "https://dockrecheck.com/mcp-tools",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/homer246/dockrecheck-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "3pl",
+    "logistics",
+    "fulfillment",
+    "invoice-audit",
+    "warehouse",
+    "ecommerce"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
