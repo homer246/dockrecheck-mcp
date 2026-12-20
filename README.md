@@ -1,6 +1,8 @@
 # DockRecheck MCP server for 3PL invoice audits
 
 [![DockRecheck MCP server](https://glama.ai/mcp/servers/homer246/dockrecheck-mcp/badges/score.svg)](https://glama.ai/mcp/servers/homer246/dockrecheck-mcp)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/homer246/dockrecheck-mcp)
+[![M8ven Trust Index](https://img.shields.io/badge/M8ven-Trust_Index_Listed-0f766e)](https://trym8ven.com/mcp/homer246/dockrecheck-mcp)
 
 Check a warehouse charge against your rate card, spot repeated fees and reconcile credits. Use the free browser tools below or run the local MCP server with Node.js 22 or newer.
 
@@ -110,6 +112,17 @@ DockRecheck is listed on [Glama MCP Directory](https://glama.ai/mcp/servers/home
 
 - browse all 8 3PL audit tools and verify its container build & quality score
 - test the server online before local setup using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+## Provider-Specific 3PL Invoice Audit Guides & Open Benchmarks
+
+- [Open 3PL Fee Benchmarks Dataset (CSV, MIT)](https://github.com/homer246/3pl-fee-benchmarks) — reproducible pick-fee order-mix & daily vs. peak pallet storage simulations ([study methodology](https://dockrecheck.com/3pl-pick-fee-study))
+- [ShipBob Invoice Audit Guide](https://dockrecheck.com/guides/shipbob-invoice-audit)
+- [ShipMonk Invoice Audit Guide](https://dockrecheck.com/guides/shipmonk-invoice-audit) & [ShipMonk Storage Fees](https://dockrecheck.com/guides/shipmonk-storage-fees)
+- [Flexport 3PL Invoice Audit Guide](https://dockrecheck.com/guides/flexport-3pl-invoice-audit)
+- [Amazon MCF Fee Audit Guide](https://dockrecheck.com/guides/amazon-mcf-fee-audit)
+- [Red Stag Fulfillment Invoice Audit Guide](https://dockrecheck.com/guides/red-stag-invoice-audit)
+- [ShipHero 3PL Billing Audit Guide](https://dockrecheck.com/guides/shiphero-3pl-invoice-audit)
+- Directory listings: [Glama MCP Directory](https://glama.ai/mcp/servers/homer246/dockrecheck-mcp) · [MCPServers.org](https://mcpservers.org/servers/homer246/dockrecheck-mcp) · [M8ven Trust Index](https://trym8ven.com/mcp/homer246/dockrecheck-mcp)
 
 ## License
 
