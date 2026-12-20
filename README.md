@@ -2,7 +2,7 @@
 
 [![DockRecheck MCP server](https://glama.ai/mcp/servers/homer246/dockrecheck-mcp/badges/score.svg)](https://glama.ai/mcp/servers/homer246/dockrecheck-mcp)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/homer246/dockrecheck-mcp)
-[![M8ven Trust Index](https://img.shields.io/badge/M8ven-Trust_Index_Listed-0f766e)](https://trym8ven.com/mcp/homer246/dockrecheck-mcp)
+[![M8ven Score](https://m8ven.ai/badge/mcp/homer246-dockrecheck-mcp-fd3udy?v=731ca4f8a743529365fe462592d01fe7)](https://m8ven.ai/mcp/homer246-dockrecheck-mcp-fd3udy?s=readme)
 
 Check a warehouse charge against your rate card, spot repeated fees and reconcile credits. Use the free browser tools below or run the local MCP server with Node.js 22 or newer.
 
