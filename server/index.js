@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // One deterministic implementation for the browser and the MCP worker. No network access.
 const Audit = (() => {
   const templates = Object.freeze({
