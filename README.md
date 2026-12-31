@@ -32,6 +32,40 @@ In this fictional example, 8 hours × $35 = $280. The $315 charge leaves $35 to 
 
 [Check a complete invoice with a rate card](https://dockrecheck.com/#new) · [Try the MCP tools](https://dockrecheck.com/mcp-tools) · [Inspect a sample report](https://dockrecheck.com/sample-report)
 
+## How do I check shared receiving hours?
+
+Check when the free hours reset before you enter a second row. In this fictional example, the warehouse billed $120 for 4 hours and $240 for 8 hours at $30 per hour. The contract includes 3 hours **once per month**. These are the only two receipts for that month.
+
+| Contract rule | Expected charge | Difference to review |
+| --- | ---: | ---: |
+| 3 hours per month | (4 + 8 − 3) × $30 = $270 | $90 |
+| 3 hours per receipt, one row per receipt | (4 − 3 + 8 − 3) × $30 = $180 | $180 |
+
+**In [the browser audit](https://dockrecheck.com/#new)**, keep the dated invoice rows separate. Paste this invoice and rate card into their respective fields.
+
+~~~csv
+invoice,date,fee,qty,amount
+SIM-01,2026-12-01,Receiving,4,120
+SIM-01,2026-12-02,Receiving,8,240
+~~~
+
+~~~csv
+fee,rate,free,scope
+Receiving,30,3,month
+~~~
+
+**In the local MCP server v1.1.0**, `free` applies to each row. The server can silently ignore `scope` or `monthly included hours`. For the monthly example, use this single summary as the entire input to `audit_invoice`.
+
+~~~json
+{
+  "currency": "USD",
+  "invoice": [{"fee":"Receiving","qty":12,"amount":360}],
+  "rates": [{"fee":"Receiving","rate":30,"free":3}]
+}
+~~~
+
+Compare the $90 estimate with posted credits before disputing it. Keep the original rows for evidence. Only combine complete gross hours under one contract, rate and allowance period. Check for duplicates, reversals and prior deductions first. Never add the summary to the original rows.
+
 ## Run the sample
 
 With Node.js 22 or newer, run this command from the repository root. No package installation is necessary.
