@@ -1,6 +1,6 @@
 {
   "name": "dockrecheck-mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Local MCP server for 3PL warehouse invoice audits. Compare bills with rate cards, check pick and pack fees, track missing credits, and draft disputes with zero external dependencies.",
   "type": "module",
   "main": "server/index.js",

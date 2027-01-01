@@ -41,7 +41,7 @@ Check when the free hours reset before you enter a second row. In this fictional
 | 3 hours per month | (4 + 8 − 3) × $30 = $270 | $90 |
 | 3 hours per receipt, one row per receipt | (4 − 3 + 8 − 3) × $30 = $180 | $180 |
 
-**In [the browser audit](https://dockrecheck.com/#new)**, keep the dated invoice rows separate. Paste this invoice and rate card into their respective fields.
+**In [the browser audit](https://dockrecheck.com/#new) or the local v1.2.0 server**, keep the dated invoice rows separate. Use these two tables as the invoice and rate card. For a monthly allowance, include every eligible gross charge for a single contract at one hourly rate. Exclude previously deducted hours and credits from this example.
 
 ~~~csv
 invoice,date,fee,qty,amount
@@ -54,7 +54,9 @@ fee,rate,free,scope
 Receiving,30,3,month
 ~~~
 
-**In the local MCP server v1.1.0**, `free` applies to each row. The server can silently ignore `scope` or `monthly included hours`. For the monthly example, use this single summary as the entire input to `audit_invoice`.
+Run `node smoke-test.mjs` to check the local version and sample math. For `scope=month`, the calendar year and month come from each billing date. Move the second receipt to January 2027 and the allowance resets, giving a $180 difference. Use `scope=invoice` for one allowance per invoice ID or `scope=line` for a separate allowance on each line. The local calculation allocates shared hours in input order. Review the group total before treating any individual line as an error. A review flag means the numbers need checking, even when the reported difference is zero.
+
+**For older clients**, check the server version before using shared hours. In v1.1.0, `free` applies to each row. The server can silently ignore `scope` or `monthly included hours`. For the monthly example, use this single summary as the entire input to `audit_invoice`.
 
 ~~~json
 {
@@ -87,7 +89,7 @@ The $60 special handling charge needs a contract reference. It stays outside the
 
 ## Connect your client
 
-**Desktop extension.** If your client accepts MCP bundles, download [DockRecheck.mcpb](https://dockrecheck.com/downloads/DockRecheck.mcpb), review the contents and open it with that client. This repository contains the same three extension files as version 1.1.0. The SHA-256 digest of that release is
+**Desktop extension.** If your client accepts MCP bundles, download [DockRecheck.mcpb](https://dockrecheck.com/downloads/DockRecheck.mcpb), review the contents and open it with that client. The website bundle is distributed separately. For the shared-hours changes, use the manual setup below with this repository. The historical v1.1.0 bundle had the following SHA-256 digest.
 
 ~~~text
 108fe12c574fd42e28ab62ccd0334b3ba4f51836030d1c94b2313cfd855c4441
